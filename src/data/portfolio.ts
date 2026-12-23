@@ -175,6 +175,8 @@ export const education = [
 ];
 
 export const certifications = [
+  { name: "AWS Certified AI Business Strategist", date: "Dec 2026" },
+  { name: "AWS Certified AI Business Strategist · Early Adopter", date: "Dec 2026" },
   { name: "AWS Certified AI Practitioner", date: "Dec 2025" },
   { name: "Data Science & AI Programme", date: "Sep 2025" },
   { name: "AWS Certified Cloud Practitioner", date: "Mar 2024" },
