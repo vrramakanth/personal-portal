@@ -1,15 +1,19 @@
+import { lazy, Suspense } from "react";
 import { Switch, Route } from "wouter";
 import Home from "@/pages/home";
-import Resume from "@/pages/resume";
-import NotFound from "@/pages/not-found";
+
+const Resume = lazy(() => import("@/pages/resume"));
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/resume" component={Resume} />
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={null}>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/resume" component={Resume} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 

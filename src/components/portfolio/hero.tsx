@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowDown, FileDown, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,7 +11,7 @@ export function Hero() {
       <div className="absolute bottom-[-15%] left-[-10%] w-[45%] h-[45%] rounded-full bg-blue-400/10 blur-[120px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid md:grid-cols-[1.2fr_0.8fr] gap-12 items-center relative z-10">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+        <div className="animate-in fade-in slide-in-from-bottom-6 duration-500">
           <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-4" data-testid="text-eyebrow">
             {profile.title} · {profile.company}
           </p>
@@ -53,19 +52,18 @@ export function Hero() {
               </a>
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="flex justify-center md:justify-end"
-        >
+        <div className="flex justify-center md:justify-end animate-in fade-in zoom-in-95 duration-500">
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-tr from-primary to-blue-400 rounded-[2rem] blur-2xl opacity-25 scale-95" />
             <img
               src={profileImage}
               alt={profile.name}
+              width={288}
+              height={288}
+              fetchPriority="high"
+              decoding="async"
               className="relative w-56 h-56 sm:w-72 sm:h-72 rounded-[2rem] object-cover border-4 border-white shadow-2xl"
               data-testid="img-profile"
             />
@@ -74,7 +72,7 @@ export function Hero() {
               <p className="text-sm font-semibold">{profile.location}</p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <a
